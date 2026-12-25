@@ -9,6 +9,9 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.number || github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   extract-images:
     name: Extract Images
@@ -17,16 +20,16 @@ jobs:
       images: ${{ steps.filter-images.outputs.images }}
     steps:
       - name: Setup Homebrew
-        uses: Homebrew/actions/setup-homebrew@master
+        uses: Homebrew/actions/setup-homebrew@8cb84bb24421587dec8b6428eaff69339e71b29c # main
 
       - name: Setup Workflow Tools
         run: brew install jo yq
 
       - name: Checkout Pull Request Branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          token: ${{ secrets.GH_PAT }}
           path: pull
+          persist-credentials: false
 
       - name: Gather Images in Pull Request Branch
         uses: docker://ghcr.io/allenporter/flux-local:v4.3.1
@@ -42,7 +45,7 @@ jobs:
         id: filter-images
         run: |
           images=$(yq e '[.. | .images? | select(. != null)] | flatten | sort | unique | .[]' pull.yaml | jo -a)
-          echo "::set-output name=images::$images"
+          echo "images=$images" >> "$GITHUB_OUTPUT"
 
   test-images:
     if: ${{ needs.extract-images.outputs.images != '[]' }}
@@ -56,7 +59,9 @@ jobs:
       fail-fast: false
     steps:
       - name: Test Images
-        run: docker pull ${{ matrix.images }}
+        env:
+          IMAGE: ${{ matrix.images }}
+        run: docker pull "$IMAGE"
 
   test-images-success:
     if: ${{ always() }}
