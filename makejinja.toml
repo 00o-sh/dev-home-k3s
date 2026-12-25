@@ -1,13 +1,13 @@
 [makejinja]
-inputs = ["./bootstrap/overrides","./bootstrap/templates"]
+inputs = ["./template/overrides", "./template/config"]
 output = "./"
-exclude_patterns = [".mjfilter.py", "*.partial.yaml.j2"]
-data = ["./config.yaml"]
-import_paths = ["./bootstrap/scripts"]
-loaders = ["plugin:Plugin"]
+exclude_patterns = ["*.partial.yaml.j2"]
+import_paths = ["./template/scripts"]
+plugins = ["plugin:Plugin"]
 jinja_suffix = ".j2"
+copy_metadata = true
 force = true
-undefined = "chainable"
+undefined = "strict"
 
 [makejinja.delimiter]
 block_start = "#%"
