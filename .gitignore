@@ -25,3 +25,18 @@ wiki
 # Bootstrap
 /config.yaml
 /.sops.yaml
+
+# Cluster template (upstream)
+*.decrypted~*.yaml
+/cloudflare-tunnel.json
+/flux-webhook-token.txt
+/cluster.toml
+kubeconfig.*
+talosconfig.*
+__pycache__/
+*.py[cod]
+.claude/
+.private/
+.venv/
+/talos/output/
+/talos/rendered/
