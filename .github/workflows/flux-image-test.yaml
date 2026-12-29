@@ -20,7 +20,7 @@ jobs:
       images: ${{ steps.filter-images.outputs.images }}
     steps:
       - name: Setup Homebrew
-        uses: Homebrew/actions/setup-homebrew@8cb84bb24421587dec8b6428eaff69339e71b29c # main
+        uses: Homebrew/actions/setup-homebrew@8cb84bb24421587dec8b6428eaff69339e71b29c # 2026.12.28.1
 
       - name: Setup Workflow Tools
         run: brew install jo yq
@@ -32,7 +32,7 @@ jobs:
           persist-credentials: false
 
       - name: Gather Images in Pull Request Branch
-        uses: docker://ghcr.io/allenporter/flux-local:v4.3.1
+        uses: docker://ghcr.io/allenporter/flux-local:v8.4.0
         with:
           args: >-
             get cluster
